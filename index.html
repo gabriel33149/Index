@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo Oriflame | Jose</title>
+    <style>
+        /* --- ESTILOS GENERALES --- */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #333;
+            background-color: #f4f7f6;
+            scroll-behavior: smooth;
+        }
+        header {
+            background-color: #2e7d32; /* Verde corporativo elegante */
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        header h1 {
+            margin: 0 0 10px 0;
+            font-size: 2.5rem;
+        }
+        header p {
+            margin: 0;
+            font-size: 1.2rem;
+            font-weight: 300;
+        }
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            background-color: #1b5e20;
+            padding: 15px;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+        nav a:hover {
+            color: #a5d6a7;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        
+        /* --- SECCIÓN SOBRE MÍ --- */
+        .about-section {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            margin-bottom: 50px;
+            text-align: center;
+            border-top: 4px solid #2e7d32;
+        }
+        .about-section h2 {
+            color: #2e7d32;
+            margin-top: 0;
+        }
+        .about-section p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* --- SECCIÓN DE PRODUCTOS --- */
+        .section-title {
+            text-align: center;
+            color: #2e7d32;
+            margin-bottom: 30px;
+            font-size: 2rem;
+        }
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        .product-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+        .product-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+        .product-card h3 {
+            color: #1b5e20;
+            margin: 10px 0;
+        }
+        .product-card p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+        
+        /* --- FORMULARIO DE CONTACTO --- */
+        .contact-form {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        .contact-form h2 {
+            text-align: center;
+            color: #2e7d32;
+            margin-top: 0;
+        }
+        .contact-form p {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+        .form-group input:focus, .form-group textarea:focus {
+            border-color: #2e7d32;
+            outline: none;
+        }
+        .btn-submit {
+            background-color: #2e7d32;
+            color: white;
+            padding: 15px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 1.1rem;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        .btn-submit:hover {
+            background-color: #1b5e20;
+        }
+
+        /* --- BOTÓN FLOTANTE DE WHATSAPP --- */
+        .whatsapp-float {
+            position: fixed;
+            width: 65px;
+            height: 65px;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25d366;
+            color: #FFF;
+            border-radius: 50px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: transform 0.3s ease;
+        }
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
+        .whatsapp-float svg {
+            width: 35px;
+            height: 35px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Catálogo Oriflame</h1>
+        <p>Belleza y bienestar a tu alcance</p>
+    </header>
+
+    <nav>
+        <a href="#sobre-mi">Sobre Mí</a>
+        <a href="#catalogo">Productos del Mes</a>
+        <a href="#contacto">Contacto / Pedidos</a>
+    </nav>
+
+    <div class="container">
+        
+        <!-- SECCIÓN SOBRE MÍ -->
+        <section id="sobre-mi" class="about-section">
+            <h2>¡Hola! Soy Jose</h2>
+            <p>Como tu distribuidor independiente en Tegucigalpa, mi objetivo es brindarte la mejor asesoría en productos de cuidado personal, belleza y suplementos de Oriflame. Ya sea que busques el producto perfecto para ti o estés interesado en generar ingresos extra uniéndote al equipo, estoy aquí para guiarte en todo el proceso.</p>
+        </section>
+
+        <!-- SECCIÓN DE PRODUCTOS -->
+        <section id="catalogo">
+            <h2 class="section-title">Productos Destacados del Mes</h2>
+            <div class="products-grid">
+                
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=400&q=80" alt="Perfume Oriflame">
+                    <h3>Perfume Signature</h3>
+                    <p>Fragancia exclusiva de larga duración con elegantes notas amaderadas y florales.</p>
+                </div>
+
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=400&q=80" alt="Set NovAge">
+                    <h3>Rutina NovAge</h3>
+                    <p>Sistema completo de cuidado facial clínicamente probado para reducir signos de la edad.</p>
+                </div>
+
+                <div class="product-card">
+                    <img src="https://images.unsplash.com/photo-1577401239170-897942555fb3?auto=format&fit=crop&w=400&q=80" alt="Wellness Omega 3">
+                    <h3>Wellness Omega 3</h3>
+                    <p>Suplemento diario de alta pureza diseñado para apoyar tu salud cardiovascular y cerebral.</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECCIÓN DE FORMULARIO -->
+        <section id="contacto" class="contact-form">
+            <h2>¿Quieres hacer un pedido o unirte a Oriflame?</h2>
+            <p>Déjame tus datos y me pondré en contacto contigo rápidamente.</p>
+            
+            <form action="https://formspree.io/f/TU_ENDPOINT_AQUI" method="POST">
+                <div class="form-group">
+                    <label for="nombre">Nombre Completo:</label>
+                    <input type="text" id="nombre" name="nombre" required placeholder="Ej. Carlos Martínez">
+                </div>
+                <div class="form-group">
+                    <label for="telefono">Teléfono / WhatsApp:</label>
+                    <input type="tel" id="telefono" name="telefono" required placeholder="Ej. 9999-9999">
+                </div>
+                <div class="form-group">
+                    <label for="interes">¿Qué te interesa?</label>
+                    <input type="text" id="interes" name="interes" required placeholder="Ej. Quiero comprar el Perfume Signature / Quiero vender">
+                </div>
+                <div class="form-group">
+                    <label for="mensaje">Mensaje o detalles adicionales (Opcional):</label>
+                    <textarea id="mensaje" name="mensaje" rows="4" placeholder="Escribe aquí si tienes alguna duda específica..."></textarea>
+                </div>
+                <button type="submit" class="btn-submit">Enviar Datos</button>
+            </form>
+        </section>
+
+    </div>
+
+    <!-- BOTÓN FLOTANTE DE WHATSAPP -->
+    <a href="https://wa.me/50400000000?text=Hola%20Jose,%20vi%20tu%20catálogo%20web%20de%20Oriflame%20y%20me%20gustaría%20más%20información." class="whatsapp-float" target="_blank" title="Contáctame por WhatsApp">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16">
+            <path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.898 7.898 0 0 0 13.6 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.005-.247-.007-.38-.007a.729.729 0 0 0-.529.247c-.182.198-.691.677-.691 1.654 0 .977.71 1.916.81 2.049.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232z"/>
+        </svg>
+    </a>
+
+</body>
+</html>
